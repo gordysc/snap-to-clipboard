@@ -1,9 +1,15 @@
 {
   "manifest_version": 3,
   "name": "Snap to Clipboard",
-  "version": "1.0.0",
-  "description": "Screenshot the visible page (everything below the toolbar) and copy it to the clipboard.",
-  "permissions": ["activeTab", "clipboardWrite"],
+  "version": "1.1.0",
+  "description": "Copy a screenshot of the visible tab or download a silent video of up to 30 seconds.",
+  "permissions": [
+    "activeTab",
+    "clipboardWrite",
+    "tabCapture",
+    "offscreen",
+    "contextMenus"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Screenshot to clipboard",
@@ -27,6 +33,16 @@
         "mac": "Alt+Shift+S"
       },
       "description": "Take screenshot and copy to clipboard"
+    },
+    "toggle-video": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      },
+      "description": "Start or stop a silent tab recording (30 seconds max)"
     }
+  },
+  "minimum_chrome_version": "116",
+  "background": {
+    "service_worker": "background.js"
   }
 }
